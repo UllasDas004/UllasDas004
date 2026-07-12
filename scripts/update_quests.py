@@ -18,14 +18,14 @@ QUESTS_BACKEND = {
     "quest_be_2.png": ("Book Store Management", "FastAPI backend deployed on Render.", ["FastAPI", "Python", "Render"], "Lv. 30")
 }
 
-QUESTS_ML = {
-    "quest_ml_1.png": ("ML Model Training", "Predictive analysis models.", ["Python", "Scikit-Learn"], "Lv. 15")
+QUESTS_AI = {
+    "quest_ai_1.png": ("Jugnu", "On-device AI buddy.", ["Python", "C++", "LLMs"], "Lv. 35")
 }
 
 CATEGORIES = {
     "DSA & CP": (QUESTS_DSA, "header_cat_dsa.png"),
     "Backend Dev": (QUESTS_BACKEND, "header_cat_backend.png"),
-    "Machine Learning": (QUESTS_ML, "header_cat_ml.png")
+    "GenAI & LLMs": (QUESTS_AI, "header_cat_ai.png")
 }
 
 # Config

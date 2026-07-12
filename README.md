@@ -63,15 +63,15 @@
         </tr>
         <tr>
           <td width="45"><img src="./assets/soul.png" width="40"></td>
-          <td><b>Soul Badge</b>: Love for Math and CP</td>
+          <td><b>Soul Badge</b>: Systems Programming (C++, Win32 API, IPC)</td>
         </tr>
         <tr>
           <td width="45"><img src="./assets/marsh.png" width="40"></td>
-          <td><b>Marsh Badge</b>: Problem Solving</td>
+          <td><b>Marsh Badge</b>: On-Device AI (Local LLMs, RAG, Vector DBs)</td>
         </tr>
         <tr>
           <td width="45"><img src="./assets/volcano.png" width="40"></td>
-          <td><b>Volcano Badge</b>: Burning passion for success</td>
+          <td><b>Volcano Badge</b>: Software Architecture (Telemetry & AI Pipelines)</td>
         </tr>
         <tr>
           <td width="45"><img src="./assets/earth.png" width="40"></td>
@@ -88,10 +88,11 @@
         <img src="https://skillicons.dev/icons?i=c,cpp,python,mysql&theme=dark" />
         <br><br>
         <h4 align="center">Technologies & Frameworks</h4>
-        <img src="https://skillicons.dev/icons?i=git,github,vscode,fastapi,postman,postgres&theme=dark" />
+        <img src="https://skillicons.dev/icons?i=git,github,vscode,fastapi,postman,postgres,windows,sqlite&theme=dark" />
         <br>
         <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white" />
         <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat&logo=sqlalchemy&logoColor=white" />
+        <img src="https://img.shields.io/badge/Local_LLMs-000000?style=flat&logo=ollama&logoColor=white" />
       </div>
     </td>
   </tr>
@@ -123,11 +124,11 @@
 </div>
 <br>
 
-<!-- ML -->
+<!-- GenAI & LLMs -->
 <div align="center">
-  <img src="./assets/header_cat_ml.png" height="40" alt="Machine Learning">
+  <img src="./assets/header_cat_ai.png" height="40" alt="GenAI & LLMs">
   <br>
-  <a href="#"><img src="./assets/quest_ml_1.png" width="90%"></a>
+  <a href="https://github.com/UllasDas004/Jugnu-on-device-AI-buddy"><img src="./assets/quest_ai_1.png" width="90%"></a>
 </div>
 <br>
 
@@ -172,6 +173,7 @@
         <li><b>June 2025</b>: Gym Leader defeated! Completed the core <b>DSA</b> training.</li>
         <li><b>Nov 2025</b>: The Big Leagues! Participated in my first <b>ICPC</b> prelims.</li>
         <li><b>Dec 2025</b>: Tech Expansion! Started learning <b>FastAPI</b> & Python libraries. Currently building a <b>Social Media API</b>.</li>
+        <li><b>July 2026</b>: Exploring new regions! Building <b>Jugnu</b>, a local on-device AI buddy utilizing <b>Win32 Hooks</b> and <b>Ollama</b>.</li>
       </ul>
       </blockquote>
     </td>
@@ -205,8 +207,8 @@
 > connecting to link_cable...
 > connection established!
 > status: ready_to_collab
-> target: "Software Engineer"
-> current_quest: "Backend Dev + CP"
+> target: "Software Engineer / AI Dev"
+> current_quest: "On-Device AI & Backend Dev"
 </pre>
       </div>
     </td>

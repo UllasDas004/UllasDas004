@@ -6,9 +6,9 @@ ASSETS_DIR = os.path.join(BASE_DIR, "assets")
 
 # --- 📊 UPDATE YOUR STATS HERE 📊 ---
 STATS = {
-    "stat_pokedex.png": ("Caught", "750+", "LeetCode Questions"),
-    "stat_kanto.png": ("Kanto BP", "1921", "Knight at LeetCode"),
-    "stat_sinnoh.png": ("Sinnoh BP", "1519", "Specialist at Codeforces"),
+    "stat_pokedex.png": ("Caught", "1200+", "LeetCode Questions"),
+    "stat_kanto.png": ("Kanto BP", "2078", "Knight at LeetCode"),
+    "stat_sinnoh.png": ("Sinnoh BP", "1564", "Specialist at Codeforces"),
     "stat_hoenn.png": ("Hoenn BP", "1650", "3 Star at CodeChef")
 }
 
