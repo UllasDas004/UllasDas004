@@ -40,7 +40,7 @@ def load_experience_data():
             return []
 
 def generate_battle_tower_html(entries):
-    """Generate complete Battle Tower HTML with banner-as-summary for each floor."""
+    """Generate complete Battle Tower HTML with static timeline for each floor."""
     html_parts = []
 
     # Container for all floors
@@ -58,84 +58,76 @@ def generate_battle_tower_html(entries):
         # Sort timeline by date descending (latest first)
         timeline_sorted = sorted(timeline, key=lambda x: x.get("date", ""), reverse=True)
 
-        is_current_floor = (i == 0)
-        open_attr = " open" if is_current_floor else ""
-
         # Banner path
         banner_path = f"./assets/experience/banners/{banner_file}"
 
-        # Floor details with banner as clickable summary
-        html_parts.append(f'''  <details{open_attr}>
-    <summary style="list-style: none; cursor: pointer;">
-      <img src="{banner_path}" alt="{company} - Floor {floor}" style="width: 100%; height: auto; display: block;">
-    </summary>
-    <div style="padding: 20px 24px; border-left: 3px solid #0078D4; background: #1A1B26; border-radius: 0 0 14px 14px;">''')
+        # Floor banner (static, not clickable)
+        html_parts.append(f'''  <div style="margin-bottom: 16px;">
+    <img src="{banner_path}" alt="{company} - Floor {floor}" style="width: 100%; height: auto; display: block; border-radius: 14px;">
+  </div>''')
 
-        # Timeline events
-        for j, event in enumerate(timeline_sorted):
-            event_type = event.get("type", "join")
-            type_config = EVENT_TYPES.get(event_type, EVENT_TYPES["join"])
-            date = event.get("date", "TBD")
-            title = event.get("title", "Event")
-            details = event.get("details", "")
-            team = event.get("team", "")
-            location_event = event.get("location", "")
-            tech_stack = event.get("tech_stack", [])
-            impact = event.get("impact", "")
-            new_role = event.get("new_role", "")
-            next_step = event.get("next_step", "")
+        # Timeline events (always visible, static)
+        if timeline_sorted:
+            html_parts.append('''  <div style="border-left: 3px solid #0078D4; background: #1A1B26; border-radius: 14px; padding: 20px 24px; margin-bottom: 24px;">''')
 
-            is_last = (j == len(timeline_sorted) - 1)
+            for j, event in enumerate(timeline_sorted):
+                event_type = event.get("type", "join")
+                type_config = EVENT_TYPES.get(event_type, EVENT_TYPES["join"])
+                date = event.get("date", "TBD")
+                title = event.get("title", "Event")
+                details = event.get("details", "")
+                team = event.get("team", "")
+                location_event = event.get("location", "")
+                tech_stack = event.get("tech_stack", [])
+                impact = event.get("impact", "")
+                new_role = event.get("new_role", "")
+                next_step = event.get("next_step", "")
 
-            html_parts.append(f'''      <!-- Timeline Event: {type_config['label']} -->
+                is_last = (j == len(timeline_sorted) - 1)
+
+                html_parts.append(f'''      <!-- Timeline Event: {type_config['label']} -->
       <div style="position: relative; padding-left: 24px; margin-bottom: 20px;">
         <div style="position: absolute; left: -6px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: {type_config['color']}; border: 2px solid #1F2335; box-shadow: 0 0 0 2px {type_config['color']};"></div>
         <div style="position: absolute; left: 0; top: 18px; bottom: {0 if is_last else '0'}; width: 2px; background: #2F354D;"></div>
         <div style="background: #1F2335; border: 1px solid #2F354D; border-radius: 8px; padding: 12px 16px;">
           <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
-            <span style="font-family: 'PokemonGb-RAeo', monospace; font-size: 11px; color: #00BCF2;">{date}</span>
-            <span style="background: {type_config['color']}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-family: 'PokemonGb-RAeo', monospace; text-transform: uppercase;">{type_config['label']}</span>
-            <span style="font-family: 'Pokemon Solid', sans-serif; font-size: 14px; color: #FFCB05; text-shadow: 1px 1px 0 #3C5AA6;">{title}</span>
+            <span style="font-family: monospace; font-size: 11px; color: #00BCF2;">{date}</span>
+            <span style="background: {type_config['color']}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-family: monospace; text-transform: uppercase;">{type_config['label']}</span>
+            <span style="font-family: monospace; font-size: 14px; color: #FFCB05; text-shadow: 1px 1px 0 #3C5AA6;">{title}</span>
           </div>
           <p style="margin: 0 0 8px 0; color: #A9B1D6; font-size: 13px; line-height: 1.5;">{details}</p>''')
 
-            # Meta info (team, location, tech stack, impact)
-            meta_parts = []
-            if team:
-                meta_parts.append(f"<span>🏢 {team}</span>")
-            if location_event:
-                meta_parts.append(f"<span>📍 {location_event}</span>")
-            if tech_stack:
-                meta_parts.append(f"<span>⚙️ {', '.join(tech_stack)}</span>")
-            if impact:
-                meta_parts.append(f"<span>📈 {impact}</span>")
-            if new_role:
-                meta_parts.append(f"<span>⬆️ {new_role}</span>")
-            if next_step:
-                meta_parts.append(f"<span>➡️ {next_step}</span>")
+                # Meta info (team, location, tech stack, impact)
+                meta_parts = []
+                if team:
+                    meta_parts.append(f"<span>🏢 {team}</span>")
+                if location_event:
+                    meta_parts.append(f"<span>📍 {location_event}</span>")
+                if tech_stack:
+                    meta_parts.append(f"<span>⚙️ {', '.join(tech_stack)}</span>")
+                if impact:
+                    meta_parts.append(f"<span>📈 {impact}</span>")
+                if new_role:
+                    meta_parts.append(f"<span>⬆️ {new_role}</span>")
+                if next_step:
+                    meta_parts.append(f"<span>➡️ {next_step}</span>")
 
-            if meta_parts:
-                html_parts.append(f'''          <div style="display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: #8892B0; font-family: 'PokemonGb-RAeo', monospace;">
+                if meta_parts:
+                    html_parts.append(f'''          <div style="display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: #8892B0; font-family: monospace;">
             {''.join(meta_parts)}
           </div>''')
 
-            html_parts.append("        </div>")
-            html_parts.append("      </div>")
+                html_parts.append("        </div>")
+                html_parts.append("      </div>")
 
-        # Placeholder for future events
-        if not timeline_sorted:
-            html_parts.append('''      <div style="text-align: center; padding: 16px; color: #565F89; font-family: 'PokemonGb-RAeo', monospace; font-size: 11px; border-top: 1px dashed #2F354D; margin-top: 8px;">
-        Timeline events will appear here...
-      </div>''')
-
-        html_parts.append("    </div>")
-        html_parts.append("  </details>")
+            html_parts.append("    </div>")
+        else:
+            # Placeholder for future events
+            html_parts.append('''  <div style="text-align: center; padding: 20px; color: #565F89; font-family: monospace; font-size: 11px; border: 1px dashed #2F354D; border-radius: 14px; background: #1A1B26; margin-bottom: 24px;">
+      Timeline events will appear here...
+    </div>''')
 
     html_parts.append('</div>')
-
-    # GitHub strips <style> blocks - use inline styles only
-    # Add inline style to hide default marker and remove outline on summary
-    # (already handled inline in summary style above)
 
     return "\n".join(html_parts)
 
