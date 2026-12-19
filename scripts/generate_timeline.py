@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
-Battle Tower Experience Generator - Banner + Timeline Combined
-Reads from data/experience.json and generates HTML for the Battle Tower section.
-Each floor's banner image becomes the clickable summary that expands its timeline.
-Outputs to README.md by replacing marked section.
+Battle Tower Experience Generator - Markdown Timeline
+Reads from data/experience.json and generates GitHub-flavored Markdown for the Battle Tower section.
+Each floor: banner image + markdown timeline entries.
 """
 
 import os
@@ -14,14 +13,14 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_FILE = os.path.join(BASE_DIR, "data", "experience.json")
 README_FILE = os.path.join(BASE_DIR, "README.md")
 
-# Timeline event type configurations
+# Timeline event type configurations (markdown-friendly)
 EVENT_TYPES = {
-    "join": {"color": "#107C10", "label": "JOIN", "icon": "🏁"},
-    "project": {"color": "#0078D4", "label": "PROJECT", "icon": "🎯"},
-    "promotion": {"color": "#FF8C00", "label": "PROMOTION", "icon": "⬆️"},
-    "team_switch": {"color": "#6F35FC", "label": "TEAM SWITCH", "icon": "🔄"},
-    "achievement": {"color": "#FFCB05", "label": "ACHIEVEMENT", "icon": "🏆"},
-    "departure": {"color": "#E81123", "label": "DEPARTURE", "icon": "🏁"},
+    "join": {"label": "JOIN", "icon": "🏁", "color": "green"},
+    "project": {"label": "PROJECT", "icon": "🎯", "color": "blue"},
+    "promotion": {"label": "PROMOTION", "icon": "⬆️", "color": "orange"},
+    "team_switch": {"label": "TEAM SWITCH", "icon": "🔄", "color": "purple"},
+    "achievement": {"label": "ACHIEVEMENT", "icon": "🏆", "color": "gold"},
+    "departure": {"label": "DEPARTURE", "icon": "🏁", "color": "red"},
 }
 
 def load_experience_data():
@@ -39,12 +38,9 @@ def load_experience_data():
             print("Unexpected JSON structure")
             return []
 
-def generate_battle_tower_html(entries):
-    """Generate complete Battle Tower HTML with static timeline for each floor."""
-    html_parts = []
-
-    # Container for all floors
-    html_parts.append('<div style="max-width: 900px; margin: 0 auto;">')
+def generate_battle_tower_markdown(entries):
+    """Generate complete Battle Tower Markdown with banner + timeline for each floor."""
+    md_parts = []
 
     for i, exp in enumerate(entries):
         floor = exp.get("floor", i + 1)
@@ -61,16 +57,19 @@ def generate_battle_tower_html(entries):
         # Banner path
         banner_path = f"./assets/experience/banners/{banner_file}"
 
-        # Floor banner (static, not clickable)
-        html_parts.append(f'''  <div style="margin-bottom: 16px;">
-    <img src="{banner_path}" alt="{company} - Floor {floor}" style="width: 100%; height: auto; display: block; border-radius: 14px;">
-  </div>''')
+        # Floor header with banner
+        md_parts.append(f"### Floor {floor}: {company}")
+        md_parts.append(f"**{role}**  \n{current_team}, {location}")
+        md_parts.append("")
+        md_parts.append(f"![{company} - Floor {floor}]({banner_path})")
+        md_parts.append("")
 
-        # Timeline events (always visible, static)
+        # Timeline events as markdown list
         if timeline_sorted:
-            html_parts.append('''  <div style="border-left: 3px solid #0078D4; background: #1A1B26; border-radius: 14px; padding: 20px 24px; margin-bottom: 24px;">''')
+            md_parts.append("**Timeline**")
+            md_parts.append("")
 
-            for j, event in enumerate(timeline_sorted):
+            for event in timeline_sorted:
                 event_type = event.get("type", "join")
                 type_config = EVENT_TYPES.get(event_type, EVENT_TYPES["join"])
                 date = event.get("date", "TBD")
@@ -83,55 +82,47 @@ def generate_battle_tower_html(entries):
                 new_role = event.get("new_role", "")
                 next_step = event.get("next_step", "")
 
-                is_last = (j == len(timeline_sorted) - 1)
+                icon = type_config["icon"]
+                label = type_config["label"]
 
-                html_parts.append(f'''      <!-- Timeline Event: {type_config['label']} -->
-      <div style="position: relative; padding-left: 24px; margin-bottom: 20px;">
-        <div style="position: absolute; left: -6px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: {type_config['color']}; border: 2px solid #1F2335; box-shadow: 0 0 0 2px {type_config['color']};"></div>
-        <div style="position: absolute; left: 0; top: 18px; bottom: {0 if is_last else '0'}; width: 2px; background: #2F354D;"></div>
-        <div style="background: #1F2335; border: 1px solid #2F354D; border-radius: 8px; padding: 12px 16px;">
-          <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
-            <span style="font-family: monospace; font-size: 11px; color: #00BCF2;">{date}</span>
-            <span style="background: {type_config['color']}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-family: monospace; text-transform: uppercase;">{type_config['label']}</span>
-            <span style="font-family: monospace; font-size: 14px; color: #FFCB05; text-shadow: 1px 1px 0 #3C5AA6;">{title}</span>
-          </div>
-          <p style="margin: 0 0 8px 0; color: #A9B1D6; font-size: 13px; line-height: 1.5;">{details}</p>''')
+                # Main event line
+                md_parts.append(f"- **{icon} {date}** — **{label}**: {title}")
 
-                # Meta info (team, location, tech stack, impact)
-                meta_parts = []
+                # Details
+                if details:
+                    md_parts.append(f"  > {details}")
+
+                # Meta info as sub-bullets
+                meta_lines = []
                 if team:
-                    meta_parts.append(f"<span>🏢 {team}</span>")
+                    meta_lines.append(f"🏢 {team}")
                 if location_event:
-                    meta_parts.append(f"<span>📍 {location_event}</span>")
+                    meta_lines.append(f"📍 {location_event}")
                 if tech_stack:
-                    meta_parts.append(f"<span>⚙️ {', '.join(tech_stack)}</span>")
+                    meta_lines.append(f"⚙️ {', '.join(tech_stack)}")
                 if impact:
-                    meta_parts.append(f"<span>📈 {impact}</span>")
+                    meta_lines.append(f"📈 {impact}")
                 if new_role:
-                    meta_parts.append(f"<span>⬆️ {new_role}</span>")
+                    meta_lines.append(f"⬆️ {new_role}")
                 if next_step:
-                    meta_parts.append(f"<span>➡️ {next_step}</span>")
+                    meta_lines.append(f"➡️ {next_step}")
 
-                if meta_parts:
-                    html_parts.append(f'''          <div style="display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: #8892B0; font-family: monospace;">
-            {''.join(meta_parts)}
-          </div>''')
+                for meta in meta_lines:
+                    md_parts.append(f"  - {meta}")
 
-                html_parts.append("        </div>")
-                html_parts.append("      </div>")
-
-            html_parts.append("    </div>")
+                md_parts.append("")  # spacing between events
         else:
-            # Placeholder for future events
-            html_parts.append('''  <div style="text-align: center; padding: 20px; color: #565F89; font-family: monospace; font-size: 11px; border: 1px dashed #2F354D; border-radius: 14px; background: #1A1B26; margin-bottom: 24px;">
-      Timeline events will appear here...
-    </div>''')
+            md_parts.append("*No timeline events yet...*")
+            md_parts.append("")
 
-    html_parts.append('</div>')
+        # Separator between floors (except last)
+        if i < len(entries) - 1:
+            md_parts.append("---")
+            md_parts.append("")
 
-    return "\n".join(html_parts)
+    return "\n".join(md_parts)
 
-def update_readme(battle_tower_html):
+def update_readme(battle_tower_md):
     """Update README.md by replacing the Battle Tower section."""
     if not os.path.exists(README_FILE):
         print(f"README not found: {README_FILE}")
@@ -144,10 +135,9 @@ def update_readme(battle_tower_html):
     start_marker = "<!-- BATTLE_TOWER_START -->"
     end_marker = "<!-- BATTLE_TOWER_END -->"
 
-    new_section = f"{start_marker}\n{battle_tower_html}\n{end_marker}"
+    new_section = f"{start_marker}\n{battle_tower_md}\n{end_marker}"
 
     if start_marker in content and end_marker in content:
-        # Replace existing
         pattern = re.compile(re.escape(start_marker) + r".*?" + re.escape(end_marker), re.DOTALL)
         content = pattern.sub(new_section, content)
         print("Replaced existing Battle Tower section")
@@ -163,7 +153,7 @@ def update_readme(battle_tower_html):
 
 def generate_all():
     print("=" * 50)
-    print("Generating Battle Tower (Banners + Timelines)")
+    print("Generating Battle Tower (Markdown Timeline)")
     print("=" * 50)
 
     entries = load_experience_data()
@@ -171,17 +161,10 @@ def generate_all():
         print("No experience data found!")
         return
 
-    battle_tower_html = generate_battle_tower_html(entries)
-
-    # Save to a separate file for reference
-    out_file = os.path.join(BASE_DIR, "assets", "experience", "battle_tower.html")
-    os.makedirs(os.path.dirname(out_file), exist_ok=True)
-    with open(out_file, "w", encoding="utf-8") as f:
-        f.write(battle_tower_html)
-    print(f"Saved Battle Tower HTML to {out_file}")
+    battle_tower_md = generate_battle_tower_markdown(entries)
 
     # Update README
-    update_readme(battle_tower_html)
+    update_readme(battle_tower_md)
 
     print("=" * 50)
     print("Done!")

@@ -114,14 +114,14 @@
 </div>
 
 <!-- BATTLE_TOWER_START -->
-<div style="max-width: 900px; margin: 0 auto;">
-  <div style="margin-bottom: 16px;">
-    <img src="./assets/experience/banners/msft_banner.png" alt="Microsoft - Floor 1" style="width: 100%; height: auto; display: block; border-radius: 14px;">
-  </div>
-  <div style="text-align: center; padding: 20px; color: #565F89; font-family: monospace; font-size: 11px; border: 1px dashed #2F354D; border-radius: 14px; background: #1A1B26; margin-bottom: 24px;">
-      Timeline events will appear here...
-    </div>
-</div>
+### Floor 1: Microsoft
+**Software Engineering Intern**  
+Team TBD, Location TBD
+
+![Microsoft - Floor 1](./assets/experience/banners/msft_banner.png)
+
+*No timeline events yet...*
+
 <!-- BATTLE_TOWER_END -->
 
 
