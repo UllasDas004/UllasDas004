@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "description": "BATTLE STATS CONFIGURATION - League stats displayed as badge cards in the Battle Stats section.",
+    "generator": "scripts/update_stats.py",
+    "output": "assets/stats/",
+    "header_output": "assets/badges/headers/header_league_stats.png",
+    "how_to_add": "Copy the stat template below and paste into 'stats' array. Update all fields. 'file' is output filename in assets/stats/. 'label' is badge label (e.g., 'Caught', 'Kanto BP'). 'value' is the main number. 'subtext' is description. 'link' is URL to profile. 'platform' is 'leetcode', 'codeforces', or 'codechef' (used for icon styling).",
+    "auto_update_note": "For future GitHub Actions automation: APIs needed - LeetCode (GraphQL), Codeforces (REST), CodeChef (no public API, may need scraping)."
+  },
+  "_template": {
+    "file": "stat_new.png",
+    "label": "New Stat",
+    "value": "1000",
+    "subtext": "Description here",
+    "link": "https://platform.com/username",
+    "platform": "leetcode"
+  },
+
+  "header": "LEAGUE STATS",
+  "header_file": "header_league_stats.png",
+
+  "stats": [
+    {
+      "file": "stat_pokedex.png",
+      "label": "Caught",
+      "value": "1450+",
+      "subtext": "LeetCode Questions",
+      "link": "https://leetcode.com/u/UllasDas004",
+      "platform": "leetcode"
+    },
+    {
+      "file": "stat_kanto.png",
+      "label": "Kanto BP",
+      "value": "2200",
+      "subtext": "Knight at LeetCode",
+      "link": "https://leetcode.com/u/UllasDas004",
+      "platform": "leetcode"
+    },
+    {
+      "file": "stat_sinnoh.png",
+      "label": "Sinnoh BP",
+      "value": "1564",
+      "subtext": "Specialist at Codeforces",
+      "link": "https://codeforces.com/profile/UllasDas004",
+      "platform": "codeforces"
+    },
+    {
+      "file": "stat_hoenn.png",
+      "label": "Hoenn BP",
+      "value": "1650",
+      "subtext": "3 Star at CodeChef",
+      "link": "https://www.codechef.com/users/UllasDas004",
+      "platform": "codechef"
+    }
+  ]
+}

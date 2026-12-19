@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "description": "SOCIAL LINKS CONFIGURATION - Starter-themed social cards displayed in 'Choose Your Starter' section.",
+    "generator": "scripts/update_socials.py",
+    "output": "assets/social/",
+    "header_output": "assets/badges/headers/header_socials.png",
+    "how_to_add": "Copy the link template below and paste into 'links' array. Update all fields. 'image' is output filename in assets/social/. 'type_name' is Pokemon type (e.g., 'Grass Type'). 'color_primary' and 'color_dark' are hex colors for the card border/accent.",
+    "pokemon_types": "Grass=#7AC74C, Fire=#EE8130, Water=#6390F0, Electric=#F7D02C, Psychic=#F95587, Ice=#96D9D6, Dragon=#6F35FC, Dark=#705746, Fairy=#D685AD, Fighting=#C22E28, Poison=#A33EA1, Ground=#E2BF65, Rock=#B6A136, Bug=#A6B91A, Ghost=#735797, Steel=#B7B7CE, Flying=#A98FF3, Normal=#A8A77A"
+  },
+  "_template": {
+    "name": "Platform Name",
+    "url": "https://platform.com/username",
+    "image": "social_type.png",
+    "alt": "Platform",
+    "type_name": "Type Name",
+    "label": "PLATFORM",
+    "value": "username",
+    "color_primary": "#HEXCOLOR",
+    "color_dark": "#HEXCOLOR"
+  },
+
+  "header": "CHOOSE YOUR STARTER",
+  "header_file": "header_socials.png",
+  "subtitle": "Who will you choose?",
+
+  "links": [
+    {
+      "name": "Email",
+      "url": "mailto:ullasdas004@gmail.com",
+      "image": "social_grass.png",
+      "alt": "Email",
+      "type_name": "Grass Type",
+      "label": "EMAIL",
+      "value": "ullasdas004@gmail.com",
+      "color_primary": "#7AC74C",
+      "color_dark": "#4E8234"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://linkedin.com/in/ullas-das",
+      "image": "social_fire.png",
+      "alt": "LinkedIn",
+      "type_name": "Fire Type",
+      "label": "LINKEDIN",
+      "value": "linkedin.com/in/ullas-das",
+      "color_primary": "#EE8130",
+      "color_dark": "#9C531F"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://instagram.com/random_taskstar",
+      "image": "social_water.png",
+      "alt": "Instagram",
+      "type_name": "Water Type",
+      "label": "INSTAGRAM",
+      "value": "instagram.com/random_taskstar",
+      "color_primary": "#6390F0",
+      "color_dark": "#445E9C"
+    }
+  ]
+}

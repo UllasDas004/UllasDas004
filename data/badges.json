@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "description": "GYM BADGES CONFIGURATION - Each badge represents a skill/achievement with a Pokédex-style badge icon.",
+    "generator": "scripts/update_badges.py (not yet implemented, currently manual)",
+    "assets_output": "assets/badges/",
+    "how_to_add": "1. Add new .png file to assets/badges/ (40x40 or 80x80 recommended). 2. Copy the template object below and paste into the 'badges' array. 3. Update file, name, description fields."
+  },
+  "_template": {
+    "file": "new_badge.png",
+    "name": "New Badge Name",
+    "description": "Description of what this badge represents"
+  },
+
+  "header": "GYM BADGES",
+  "header_file": "header_badges.png",
+
+  "badges": [
+    {
+      "file": "boulder.png",
+      "name": "Boulder Badge",
+      "description": "Strong fundamentals in C, C++, Python"
+    },
+    {
+      "file": "cascade.png",
+      "name": "Cascade Badge",
+      "description": "Fluency in coding with Data Structures"
+    },
+    {
+      "file": "thunder.png",
+      "name": "Thunder Badge",
+      "description": "Speed in Competitive Programming"
+    },
+    {
+      "file": "rainbow.png",
+      "name": "Rainbow Badge",
+      "description": "Python libraries and other technologies"
+    },
+    {
+      "file": "soul.png",
+      "name": "Soul Badge",
+      "description": "Systems Programming (C++, Win32 API, IPC)"
+    },
+    {
+      "file": "marsh.png",
+      "name": "Marsh Badge",
+      "description": "On-Device AI (Local LLMs, RAG, Vector DBs)"
+    },
+    {
+      "file": "volcano.png",
+      "name": "Volcano Badge",
+      "description": "Software Architecture (Telemetry & AI Pipelines)"
+    },
+    {
+      "file": "earth.png",
+      "name": "Earth Badge",
+      "description": "Always ready to learn new things"
+    }
+  ]
+}

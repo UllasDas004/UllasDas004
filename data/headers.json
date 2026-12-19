@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "description": "SECTION HEADERS CONFIGURATION - All section header images for the README.",
+    "generator": "assets/scripts/generate_headers.py",
+    "output": "assets/badges/headers/",
+    "how_to_add": "1. Add new object to 'headers' array. 2. 'file': output filename (e.g., 'header_new_section.png'). 3. 'text': Display text (UPPERCASE recommended). 4. Run generate_headers.py to create the image. 5. Reference in README: ![Alt](assets/badges/headers/header_new_section.png)",
+    "font_settings": "Applied to all headers. path: font file in assets/fonts/. size: font size in pixels. color: main text color (hex). stroke_color: outline color (hex). stroke_width: outline thickness. padding: padding around text in pixels."
+  },
+  "_template": {
+    "file": "header_new_section.png",
+    "text": "NEW SECTION TITLE"
+  },
+
+  "headers": [
+    { "file": "header_badges.png", "text": "GYM BADGES" },
+    { "file": "header_moveset.png", "text": "MOVESET" },
+    { "file": "header_stats.png", "text": "BATTLE STATS" },
+    { "file": "header_snake.png", "text": "ADVENTURE LOG" },
+    { "file": "header_terminal.png", "text": "POKEDEX TERMINAL" },
+    { "file": "header_journal.png", "text": "TRAINER'S JOURNAL" },
+    { "file": "header_hall_of_fame.png", "text": "HALL OF FAME" },
+    { "file": "header_trainer_card.png", "text": "TRAINER LEAGUE CARD" },
+    { "file": "header_trainer_info.png", "text": "TRAINER INFO" },
+    { "file": "header_league_stats.png", "text": "LEAGUE STATS" },
+    { "file": "header_quests.png", "text": "CURRENT QUESTS" },
+    { "file": "header_socials.png", "text": "CHOOSE YOUR STARTER" },
+    { "file": "header_cat_dsa.png", "text": "DSA & CP" },
+    { "file": "header_cat_backend.png", "text": "Backend" },
+    { "file": "header_cat_ai.png", "text": "GenAI & LLMs" },
+    { "file": "header_cat_ml.png", "text": "ML & AI" },
+    { "file": "header_battle_tower.png", "text": "BATTLE TOWER" }
+  ],
+  "font": {
+    "path": "Pokemon Solid.ttf",
+    "size": 80,
+    "color": "#FFCB05",
+    "stroke_color": "#3C5AA6",
+    "stroke_width": 5,
+    "padding": 20
+  }
+}

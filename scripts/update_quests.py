@@ -1,45 +1,41 @@
+#!/usr/bin/env python3
+"""
+Quest Card Generator
+Reads from data/quests.json and generates quest card images + category headers.
+"""
+
 from PIL import Image, ImageDraw, ImageFont
 import textwrap
 import os
+import json
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS_DIR = os.path.join(BASE_DIR, "assets")
-
-# --- 🗺️ UPDATE YOUR QUESTS HERE 🗺️ ---
-# Format: "Filename": ("Title", "Description", ["Tech"], "Level")
-QUESTS_DSA = {
-    "quest_cp_1.png": ("TLE Eliminator", "CP31 Sheet Solutions.", ["CP", "Math", "Logic"], "Lv. 40"),
-    "quest_cp_2.png": ("DSA with C++", "Mastering Data Structures.", ["C++", "STL", "Algos"], "Lv. 30"),
-    "quest_cp_3.png": ("CSES Problem Set", "Solving hard problems.", ["C++", "DP", "Graphs"], "Lv. 50")
-}
-
-QUESTS_BACKEND = {
-    "quest_be_1.png": ("FastAPI Social Media API", "Robust full-featured Social Media RESTful API.", ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL"], "Lv. 25"),
-    "quest_be_2.png": ("Book Store Management", "FastAPI backend deployed on Render.", ["FastAPI", "Python", "Render"], "Lv. 30")
-}
-
-QUESTS_AI = {
-    "quest_ai_1.png": ("Jugnu", "On-device AI buddy.", ["Python", "C++", "LLMs"], "Lv. 35")
-}
-
-CATEGORIES = {
-    "DSA & CP": (QUESTS_DSA, "header_cat_dsa.png"),
-    "Backend Dev": (QUESTS_BACKEND, "header_cat_backend.png"),
-    "GenAI & LLMs": (QUESTS_AI, "header_cat_ai.png")
-}
+DATA_DIR = os.path.join(BASE_DIR, "data")
 
 # Config
-FONT_TEXT = os.path.join(ASSETS_DIR, "PokemonGb-RAeo.ttf")
-FONT_HEADER = os.path.join(ASSETS_DIR, "Pokemon Solid.ttf")
+FONT_TEXT = os.path.join(ASSETS_DIR, "fonts", "PokemonGb-RAeo.ttf")
+FONT_HEADER = os.path.join(ASSETS_DIR, "fonts", "Pokemon Solid.ttf")
+
+DATA_FILE = os.path.join(DATA_DIR, "quests.json")
 
 # Colors
-COLOR_BG = "#383838"      
-COLOR_BORDER = "#A8A8A8"  
-COLOR_TITLE = "#FFCB05"   
-COLOR_TEXT = "#FFFFFF"    
-COLOR_ACCENT = "#3C5AA6"  
+COLOR_BG = "#383838"
+COLOR_BORDER = "#A8A8A8"
+COLOR_TITLE = "#FFCB05"
+COLOR_TEXT = "#FFFFFF"
+COLOR_ACCENT = "#3C5AA6"
 
-def draw_quest_card(filename, title, desc, techs, level):
+def load_quests_data():
+    """Load quests configuration from JSON file."""
+    if not os.path.exists(DATA_FILE):
+        print(f"Data file not found: {DATA_FILE}")
+        return None
+    with open(DATA_FILE, "r") as f:
+        return json.load(f)
+
+def draw_quest_card(data, filename):
+    """Draw a single quest card."""
     width = 800  # Wide Banner
     height = 140
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
@@ -58,33 +54,39 @@ def draw_quest_card(filename, title, desc, techs, level):
         font_small = ImageFont.load_default()
 
     # Title
-    draw.text((20, 15), title, font=font_title, fill=COLOR_TITLE)
+    draw.text((20, 15), data["title"], font=font_title, fill=COLOR_TITLE)
 
     # Level (Right aligned)
+    level = data.get("level", "")
     bbox = draw.textbbox((0, 0), level, font=font_title)
     w = bbox[2] - bbox[0]
     draw.text((width - w - 20, 15), level, font=font_title, fill=COLOR_TEXT)
 
     # Description (Wrapped)
-    # Simple wrap logic or just truncate if too long? 
-    # Let's wrap manually
-    lines = textwrap.wrap(desc, width=60) # Adjust char width based on font
+    lines = textwrap.wrap(data["description"], width=60)
     y_text = 55
-    for line in lines[:2]: # Max 2 lines
+    for line in lines[:2]:  # Max 2 lines
         draw.text((20, y_text), line, font=font_desc, fill=COLOR_TEXT)
         y_text += 25
 
     # Tech Stack (Bottom)
+    techs = data.get("techs", [])
     tech_str = "Loot: " + ", ".join(techs)
     draw.text((20, height - 30), tech_str, font=font_small, fill=COLOR_ACCENT)
 
-    img.save(os.path.join(ASSETS_DIR, filename))
-    print(f"Generated {filename}")
+    # Save to category folder
+    category = data.get("category", "dsa-cp")
+    out_dir = os.path.join(ASSETS_DIR, "quests", category)
+    os.makedirs(out_dir, exist_ok=True)
+    img.save(os.path.join(out_dir, filename))
+    print(f"Generated {category}/{filename}")
 
 def generate_header(text, filename):
+    """Generate section header image."""
     try:
-        font = ImageFont.truetype(FONT_HEADER, 60) # Smaller header for sub-sections
-    except: return
+        font = ImageFont.truetype(FONT_HEADER, 60)
+    except:
+        return
 
     dummy = ImageDraw.Draw(Image.new('RGBA', (1, 1)))
     bbox = dummy.textbbox((0, 0), text, font=font)
@@ -94,15 +96,39 @@ def generate_header(text, filename):
     img = Image.new('RGBA', (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     draw.text((20, 20), text, font=font, fill=COLOR_TITLE, stroke_width=4, stroke_fill=COLOR_ACCENT)
-    
-    img.save(os.path.join(ASSETS_DIR, filename))
+
+    img.save(os.path.join(ASSETS_DIR, "badges", "headers", filename))
     print(f"Generated {filename}")
 
-if __name__ == "__main__":
-    for cat_name, (quests, header_file) in CATEGORIES.items():
-        print(f"Processing Category: {cat_name}")
-        generate_header(cat_name, header_file)
-        for fname, data in quests.items():
-            draw_quest_card(fname, *data)
+def generate_all():
+    print("=" * 50)
+    print("Generating Quest Assets")
+    print("=" * 50)
+
+    # Load data from JSON
+    quests_data = load_quests_data()
+    if not quests_data:
+        print("No quests data found!")
+        return
+
+    os.makedirs(os.path.join(ASSETS_DIR, "badges", "headers"), exist_ok=True)
+
+    # Generate category headers and quest cards
+    for cat in quests_data.get("categories", []):
+        print(f"Processing Category: {cat['title']}")
+        generate_header(cat["title"], cat["header_file"])
+        for proj in cat["projects"]:
+            # Add category to project data for saving
+            proj["category"] = cat["id"]
+            draw_quest_card(proj, proj["file"])
+
+    # Generate other headers
     generate_header("TRAINER LEAGUE CARD", "header_trainer_card.png")
     generate_header("TRAINER INFO", "header_trainer_info.png")
+
+    print("=" * 50)
+    print("Done!")
+    print("=" * 50)
+
+if __name__ == "__main__":
+    generate_all()

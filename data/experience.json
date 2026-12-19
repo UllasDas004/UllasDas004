@@ -1,0 +1,152 @@
+{
+  "_meta": {
+    "description": "BATTLE TOWER EXPERIENCE CONFIGURATION - Each entry = one 'floor' in the Battle Tower. New floors added at TOP of entries array.",
+    "generators": {
+      "header": "assets/scripts/generate_battle_tower_header.py",
+      "banners": "assets/scripts/generate_banners.py",
+      "timeline": "scripts/generate_timeline.py",
+      "all_in_one": "scripts/generate_all_experience.py"
+    },
+    "assets_output": {
+      "banners": "assets/experience/banners/",
+      "headers": "assets/badges/headers/",
+      "pokeball_cache": "assets/experience/pokeball_cache/",
+      "logos": "assets/experience/logos/"
+    },
+    "how_to_add_floor": [
+      "1. Add your company logo PNG to assets/experience/logos/<company>.png (square, transparent bg recommended)",
+      "2. Copy the _template object below",
+      "3. Increment 'floor' number (highest + 1)",
+      "4. Paste at TOP of 'entries' array (newest floor first)",
+      "5. Update fields: company, role, location, current_team, logo.custom_image, banner.color_preset",
+      "6. Add timeline events (see timeline section below)",
+      "7. Run: python scripts/generate_all_experience.py"
+    ],
+    "how_to_update_floor": [
+      "1. Find the floor entry in 'entries' array",
+      "2. Modify any fields: role, location, current_team, logo.custom_image, banner.color_preset",
+      "3. Add/modify/remove timeline events",
+      "4. Run: python scripts/generate_all_experience.py"
+    ],
+    "how_to_add_timeline_event": [
+      "1. Add new event object to the floor's 'timeline' array",
+      "2. Required fields: date (YYYY-MM-DD), type, title, details",
+      "3. Optional fields: team, location, tech_stack[], impact, new_role, next_step",
+      "4. Event types: join, project, promotion, team_switch, achievement, departure",
+      "5. Timeline auto-sorts by date DESC (latest first) in README"
+    ],
+    "generation_commands": {
+      "step_1_header": "python assets/scripts/generate_battle_tower_header.py",
+      "step_2_banners": "python assets/scripts/generate_banners.py",
+      "step_3_timeline": "python scripts/generate_timeline.py",
+      "all_at_once": "python assets/scripts/generate_battle_tower_header.py && python assets/scripts/generate_banners.py && python scripts/generate_timeline.py",
+      "recommended_all_in_one": "python scripts/generate_all_experience.py"
+    },
+    "logo_config": {
+      "color_preset": "Use one of the 18 presets below for colors + pokeball",
+      "custom_image": "Relative path from repo root to logo PNG (e.g., assets/experience/logos/google.png)"
+    },
+    "banner_config": {
+      "color_preset": "Use one of the 18 presets below",
+      "show_pokeball": "true/false (default: true)",
+      "layout": "side_by_side (default) or centered"
+    },
+    "timeline_note": "Actual dates go in timeline events. Timeline events sorted latest-first, first event (join) auto-expanded in README. The top floor (entries[0]) is auto-expanded.",
+    "color_presets": {
+      "description": "Predefined color schemes - use preset name in logo/banner config",
+      "usage": "Set 'color_preset': 'preset_name' in logo or banner config",
+      "presets": {
+        "microsoft": { "name": "Microsoft Azure", "primary": "#0078D4", "accent": "#00BCF2", "pokeball": "master_ball" },
+        "google": { "name": "Google", "primary": "#4285F4", "accent": "#34A853", "pokeball": "ultra_ball" },
+        "aws": { "name": "Amazon AWS", "primary": "#FF9900", "accent": "#232F3E", "pokeball": "great_ball" },
+        "github": { "name": "GitHub", "primary": "#24292E", "accent": "#0366D6", "pokeball": "poke_ball" },
+        "vercel": { "name": "Vercel", "primary": "#000000", "accent": "#FFFFFF", "pokeball": "quick_ball" },
+        "netlify": { "name": "Netlify", "primary": "#00C7B7", "accent": "#006E66", "pokeball": "dive_ball" },
+        "supabase": { "name": "Supabase", "primary": "#3ECF8E", "accent": "#00A36C", "pokeball": "nest_ball" },
+        "stripe": { "name": "Stripe", "primary": "#635BFF", "accent": "#00D4AA", "pokeball": "cherish_ball" },
+        "vercel_purple": { "name": "Vercel Purple", "primary": "#7928CA", "accent": "#C77DFF", "pokeball": "dream_ball" },
+        "linear": { "name": "Linear", "primary": "#5E6AD2", "accent": "#8B8CF0", "pokeball": "luxury_ball" },
+        "notion": { "name": "Notion", "primary": "#000000", "accent": "#F7F2ED", "pokeball": "premier_ball" },
+        "figma": { "name": "Figma", "primary": "#A259FF", "accent": "#FF7262", "pokeball": "beast_ball" },
+        "discord": { "name": "Discord", "primary": "#5865F2", "accent": "#AAB8E2", "pokeball": "timer_ball" },
+        "slack": { "name": "Slack", "primary": "#4A154B", "accent": "#36C5F0", "pokeball": "dusk_ball" },
+        "atlassian": { "name": "Atlassian", "primary": "#0052CC", "accent": "#0065FF", "pokeball": "repeat_ball" },
+        "apple": { "name": "Apple", "primary": "#007AFF", "accent": "#5AC8FA", "pokeball": "heal_ball" },
+        "pokemon": { "name": "Pokémon Classic", "primary": "#CC0000", "accent": "#FFCB05", "pokeball": "master_ball" }
+      }
+    }
+  },
+  "_template": {
+    "floor": 3,
+    "company": "Company Name",
+    "role": "Your Role",
+    "location": "City, Country",
+    "current_team": "Team/Group Name",
+    "logo": {
+      "color_preset": "microsoft",
+      "custom_image": "assets/experience/logos/company.png"
+    },
+    "banner": {
+      "color_preset": "microsoft",
+      "show_pokeball": true,
+      "layout": "side_by_side"
+    },
+    "badge_file": "company_badge.png",
+    "banner_file": "company_banner.png",
+    "timeline": [
+      {
+        "date": "YYYY-MM-DD",
+        "type": "join",
+        "title": "Joined Company",
+        "details": "Initial role and team",
+        "team": "Team Name",
+        "location": "City, Country"
+      },
+      {
+        "date": "YYYY-MM-DD",
+        "type": "project",
+        "title": "Project Name",
+        "details": "Description of work",
+        "team": "Team Name",
+        "tech_stack": ["Tech1", "Tech2"],
+        "impact": "Quantified impact"
+      },
+      {
+        "date": "YYYY-MM-DD",
+        "type": "promotion",
+        "title": "Promotion/Role Change",
+        "details": "New responsibilities",
+        "new_role": "New Title"
+      },
+      {
+        "date": "YYYY-MM-DD",
+        "type": "departure",
+        "title": "Departure",
+        "details": "End reason and next step",
+        "next_step": "Next role/company"
+      }
+    ]
+  },
+
+  "header": "BATTLE TOWER",
+  "header_file": "header_battle_tower.png",
+
+  "entries": [
+    {
+      "floor": 1,
+      "company": "Microsoft",
+      "role": "Software Engineering Intern",
+      "logo": {
+        "color_preset": "microsoft",
+        "custom_image": "assets/experience/logos/microsoft.png"
+      },
+      "banner": {
+        "color_preset": "microsoft"
+      },
+      "badge_file": "msft_badge.png",
+      "banner_file": "msft_banner.png",
+      "timeline": [
+      ]
+    }
+  ]
+}

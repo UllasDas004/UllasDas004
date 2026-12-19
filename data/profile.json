@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "description": "TRAINER PROFILE CONFIGURATION - Main trainer info displayed in the League Card section.",
+    "generator": "N/A (directly used in README, no image generation)",
+    "how_to_update": "Edit fields directly. 'type' is an array of strings. 'buddy_emoji' is a single emoji."
+  },
+  "_template": {
+    "name": "Your Name",
+    "class": "Your Title/Role",
+    "region": "Your Location/Org",
+    "type": ["Role 1", "Role 2"],
+    "nature": "Pokemon Nature",
+    "nature_description": "Short description",
+    "buddy": "Partner Pokemon",
+    "buddy_emoji": "🔥",
+    "tagline": "Your catchphrase"
+  },
+
+  "name": "Ullas Das",
+  "class": "Computer Science Student",
+  "region": "NIT Durgapur",
+  "type": ["Coder", "Problem Solver"],
+  "nature": "Hardy",
+  "nature_description": "Never gives up!",
+  "buddy": "Charizard",
+  "buddy_emoji": "🔥",
+  "tagline": "Gotta Solve 'Em All!"
+}

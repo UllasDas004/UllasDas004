@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "description": "MOVESET CONFIGURATION - Languages and Technologies/Frameworks displayed as skill icons.",
+    "generator": "N/A (skillicons.dev external service, no local generation)",
+    "how_to_update_languages": "Edit 'skillicons' string - comma-separated skillicon names from https://skillicons.dev",
+    "how_to_update_technologies": "Edit 'skillicons' string for standard icons. For custom badges, add objects to 'extra_badges' array with: label, color (hex without #), logo (skillicon name), logo_color.",
+    "theme": "Use 'dark' for dark mode compatible icons"
+  },
+  "_template_extra_badge": {
+    "label": "New Tech",
+    "color": "HEX_COLOR",
+    "logo": "skillicon_name",
+    "logo_color": "white"
+  },
+
+  "header": "MOVESET",
+  "header_file": "header_moveset.png",
+
+  "languages": {
+    "header": "Languages",
+    "skillicons": "c,cpp,python,mysql",
+    "theme": "dark"
+  },
+
+  "technologies": {
+    "header": "Technologies & Frameworks",
+    "skillicons": "git,github,vscode,fastapi,postman,postgres,windows,sqlite",
+    "theme": "dark",
+    "extra_badges": [
+      {
+        "label": "Streamlit",
+        "color": "FF4B4B",
+        "logo": "streamlit",
+        "logo_color": "white"
+      },
+      {
+        "label": "SQLAlchemy",
+        "color": "D71F00",
+        "logo": "sqlalchemy",
+        "logo_color": "white"
+      },
+      {
+        "label": "Local LLMs",
+        "color": "000000",
+        "logo": "ollama",
+        "logo_color": "white"
+      }
+    ]
+  }
+}

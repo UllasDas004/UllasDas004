@@ -1,0 +1,107 @@
+{
+  "_meta": {
+    "description": "CURRENT QUESTS CONFIGURATION - Project cards organized by category, displayed in the Quests section.",
+    "generator": "scripts/update_quests.py",
+    "output": "assets/quests/{category_id}/",
+    "headers_output": "assets/badges/headers/",
+    "how_to_add_category": "1. Add new object to 'categories' array with unique 'id'. 2. Set 'title' and 'header_file'. 3. Add 'projects' array. 4. Run update_quests.py to generate category header + project cards.",
+    "how_to_add_project": "Copy the project template below and paste into a category's 'projects' array. Update all fields. 'file' is output filename in assets/quests/{category_id}/. 'techs' is array of tech tags. 'level' is Pokemon-style level (e.g., 'Lv. 40')."
+  },
+  "_template_category": {
+    "id": "new-category",
+    "title": "Category Title",
+    "header_file": "header_cat_new.png",
+    "projects": []
+  },
+  "_template_project": {
+    "title": "Project Name",
+    "description": "Short description.",
+    "techs": ["Tech1", "Tech2"],
+    "level": "Lv. 20",
+    "file": "quest_new_1.png",
+    "url": "https://github.com/username/repo",
+    "alt": "Project Alt Text"
+  },
+
+  "header": "CURRENT QUESTS",
+  "header_file": "header_quests.png",
+
+  "categories": [
+    {
+      "id": "dsa-cp",
+      "title": "DSA & CP",
+      "header_file": "header_cat_dsa.png",
+      "projects": [
+        {
+          "title": "TLE Eliminator",
+          "description": "CP31 Sheet Solutions.",
+          "techs": ["CP", "Math", "Logic"],
+          "level": "Lv. 40",
+          "file": "quest_cp_1.png",
+          "url": "https://github.com/UllasDas004/TLE-Eliminator-s-CP31",
+          "alt": "TLE Eliminator CP31"
+        },
+        {
+          "title": "DSA with C++",
+          "description": "Mastering Data Structures.",
+          "techs": ["C++", "STL", "Algos"],
+          "level": "Lv. 30",
+          "file": "quest_cp_2.png",
+          "url": "https://github.com/UllasDas004/DSA-WITH-CPP-Learning-",
+          "alt": "DSA with CPP Learning"
+        },
+        {
+          "title": "CSES Problem Set",
+          "description": "Solving hard problems.",
+          "techs": ["C++", "DP", "Graphs"],
+          "level": "Lv. 50",
+          "file": "quest_cp_3.png",
+          "url": "https://github.com/UllasDas004/CSES-Problem-Set",
+          "alt": "CSES Problem Set"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend",
+      "header_file": "header_cat_backend.png",
+      "projects": [
+        {
+          "title": "FastAPI Social Media API",
+          "description": "Robust full-featured Social Media RESTful API.",
+          "techs": ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL"],
+          "level": "Lv. 25",
+          "file": "quest_be_1.png",
+          "url": "https://github.com/UllasDas004/FastAPI-Social-Media-API",
+          "alt": "FastAPI Social Media API"
+        },
+        {
+          "title": "Book Store Management",
+          "description": "FastAPI backend deployed on Render.",
+          "techs": ["FastAPI", "Python", "Render"],
+          "level": "Lv. 30",
+          "file": "quest_be_2.png",
+          "url": "https://book-store-management-api.onrender.com/docs",
+          "alt": "Book Store Management API"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "GenAI & LLMs",
+      "header_file": "header_cat_ai.png",
+      "projects": [
+        {
+          "title": "Jugnu",
+          "description": "On-device AI buddy.",
+          "techs": ["Python", "C++", "LLMs"],
+          "level": "Lv. 35",
+          "file": "quest_ai_1.png",
+          "url": "https://github.com/UllasDas004/Jugnu-on-device-AI-buddy",
+          "alt": "Jugnu On-Device AI Buddy"
+        }
+      ]
+    }
+  ],
+  "footer": "Select a quest to warp to repository"
+}

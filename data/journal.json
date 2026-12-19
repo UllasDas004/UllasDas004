@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "description": "TRAINER'S JOURNAL CONFIGURATION - Timeline entries displayed in 'Adventure Log' section (latest first).",
+    "generator": "scripts/update_journal.py (not yet implemented, currently manual in README)",
+    "header_generator": "assets/scripts/generate_headers.py",
+    "how_to_add": "1. Add new object at the TOP of 'entries' array (latest first). 2. Use date format: 'Month Year' or 'Month DD, YYYY'. 3. HTML formatting supported: <b>bold</b>, <i>italic</i>, <code>code</code>. 4. Keep text concise (1-2 sentences)."
+  },
+  "_template": {
+    "date": "Month Year",
+    "text": "<b>Event title!</b> Description with <b>bold</b>, <i>italic</i>, or <code>code</code> formatting."
+  },
+
+  "header": "ADVENTURE LOG",
+  "header_file": "header_snake.png",
+  "journal_header": "Trainer's Journal",
+  "journal_header_file": "header_journal.png",
+
+  "entries": [
+    {
+      "date": "Aug 2026",
+      "text": "<b>Master Ball acquired!</b> Cracked <b>Microsoft SWE Summer Internship</b> — joining <b>May 2027</b>."
+    },
+    {
+      "date": "July 2026",
+      "text": "Exploring new regions! Building <b>Jugnu</b>, a local on-device AI buddy utilizing <b>Win32 Hooks</b> and <b>Ollama</b>."
+    },
+    {
+      "date": "Dec 2025",
+      "text": "Tech Expansion! Started learning <b>FastAPI</b> & Python libraries. Currently building a <b>Social Media API</b>."
+    },
+    {
+      "date": "Nov 2025",
+      "text": "The Big Leagues! Participated in my first <b>ICPC</b> prelims."
+    },
+    {
+      "date": "June 2025",
+      "text": "Gym Leader defeated! Completed the core <b>DSA</b> training."
+    },
+    {
+      "date": "May 01, 2025",
+      "text": "Challengers approaching! Started battling on <b>Codeforces</b> & <b>CodeChef</b>."
+    },
+    {
+      "date": "Dec 01, 2024",
+      "text": "Evolved my skills! Entered the <b>DSA</b> Gym training with <code>C++</code>."
+    },
+    {
+      "date": "Aug 26, 2024",
+      "text": "Started my adventure! College began, and I took <code>C</code> as my starter."
+    }
+  ]
+}

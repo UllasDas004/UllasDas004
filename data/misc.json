@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "description": "MISC ASSETS CONFIGURATION - Pokédex bug asset and other miscellaneous generated images.",
+    "generator": "scripts/pokedex_gen.py",
+    "output": "assets/misc/",
+    "how_to_add": "Add new keys under root for different misc assets. Each asset type needs its own drawing function in pokedex_gen.py."
+  },
+  "_template_pokedex_bug": {
+    "output_file": "new_asset.png",
+    "text": "Line 1\nLine 2\nLine 3",
+    "width": 400,
+    "height": 550,
+    "colors": {
+      "red": "#DC0A2D",
+      "dark_red": "#8B0000",
+      "screen_bg": "#51AD60",
+      "screen_dark": "#2B5C33",
+      "blue_lens": "#28AAFD"
+    }
+  },
+
+  "pokedex_bug": {
+    "output_file": "pokedex_bug.png",
+    "text": "There is\nsome bugs,\nGotta Solve\n'Em All!",
+    "width": 400,
+    "height": 550,
+    "colors": {
+      "red": "#DC0A2D",
+      "dark_red": "#8B0000",
+      "screen_bg": "#51AD60",
+      "screen_dark": "#2B5C33",
+      "blue_lens": "#28AAFD"
+    }
+  }
+}

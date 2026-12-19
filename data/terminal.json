@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "description": "POKEDEX TERMINAL CONFIGURATION - Simulated terminal output lines displayed in the Pokédex Terminal section.",
+    "generator": "N/A (directly used in README, no image generation)",
+    "how_to_update": "Edit 'lines' array directly. Each string = one terminal line. Prefix with '> ' for prompt style. Keep concise for mobile readability."
+  },
+  "_template": [
+    "> connecting to link_cable...",
+    "> connection established!",
+    "> status: your_status_here",
+    "> target: \"Your Target Role\"",
+    "> current_quest: \"Current Focus\""
+  ],
+
+  "header": "POKEDEX TERMINAL",
+  "header_file": "header_terminal.png",
+
+  "lines": [
+    "> connecting to link_cable...",
+    "> connection established!",
+    "> status: ready_to_collab",
+    "> target: \"Software Engineer / AI Dev\"",
+    "> current_quest: \"On-Device AI & Backend Dev\""
+  ]
+}
