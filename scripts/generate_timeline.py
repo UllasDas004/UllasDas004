@@ -65,11 +65,11 @@ def generate_battle_tower_html(entries):
         banner_path = f"./assets/experience/banners/{banner_file}"
 
         # Floor details with banner as clickable summary
-        html_parts.append(f'''  <details{open_attr} style="border: 2px solid #2F354D; border-radius: 16px; background: #1F2335; margin-bottom: 16px; overflow: hidden; transition: all 0.3s ease;">
-    <summary style="cursor: pointer; user-select: none; list-style: none; display: block; padding: 0; margin: 0;">
-      <img src="{banner_path}" alt="{company} - Floor {floor}" style="width: 100%; height: auto; display: block; border-radius: 14px 14px 0 0; transition: transform 0.2s ease;">
+        html_parts.append(f'''  <details{open_attr} style="border: 2px solid #2F354D; border-radius: 16px; background: #1F2335; margin-bottom: 16px; overflow: hidden;">
+    <summary style="cursor: pointer; user-select: none; list-style: none; display: block; padding: 0; margin: 0; outline: none;">
+      <img src="{banner_path}" alt="{company} - Floor {floor}" style="width: 100%; height: auto; display: block; border-radius: 14px 14px 0 0;">
     </summary>
-    <div style="padding: 20px 24px; border-left: 3px solid #0078D4; background: #1A1B26; border-radius: 0 0 14px 14px; animation: slideDown 0.3s ease-out;">''')
+    <div style="padding: 20px 24px; border-left: 3px solid #0078D4; background: #1A1B26; border-radius: 0 0 14px 14px;">''')
 
         # Timeline events
         for j, event in enumerate(timeline_sorted):
@@ -91,7 +91,7 @@ def generate_battle_tower_html(entries):
       <div style="position: relative; padding-left: 24px; margin-bottom: 20px;">
         <div style="position: absolute; left: -6px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: {type_config['color']}; border: 2px solid #1F2335; box-shadow: 0 0 0 2px {type_config['color']};"></div>
         <div style="position: absolute; left: 0; top: 18px; bottom: {0 if is_last else '0'}; width: 2px; background: #2F354D;"></div>
-        <div style="background: #1F2335; border: 1px solid #2F354D; border-radius: 8px; padding: 12px 16px; transition: transform 0.2s ease, box-shadow 0.2s ease;" onmouseover="this.style.transform='translateX(4px)'; this.style.boxShadow='0 4px 12px rgba(0,120,212,0.15)'" onmouseout="this.style.transform='translateX(0)'; this.style.boxShadow='none'">
+        <div style="background: #1F2335; border: 1px solid #2F354D; border-radius: 8px; padding: 12px 16px;">
           <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
             <span style="font-family: 'PokemonGb-RAeo', monospace; font-size: 11px; color: #00BCF2;">{date}</span>
             <span style="background: {type_config['color']}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-family: 'PokemonGb-RAeo', monospace; text-transform: uppercase;">{type_config['label']}</span>
@@ -133,29 +133,9 @@ def generate_battle_tower_html(entries):
 
     html_parts.append('</div>')
 
-    # Add CSS for animations
-    html_parts.append('''
-<style>
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-details[open] summary img {
-  transform: scale(1.005);
-}
-details summary::-webkit-details-marker {
-  display: none;
-}
-details summary {
-  outline: none;
-}
-</style>''')
+    # GitHub strips <style> blocks - use inline styles only
+    # Add inline style to hide default marker and remove outline on summary
+    # (already handled inline in summary style above)
 
     return "\n".join(html_parts)
 

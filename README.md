@@ -113,39 +113,17 @@
 
 <!-- BATTLE_TOWER_START -->
 <div style="max-width: 900px; margin: 0 auto;">
-  <details open style="border: 2px solid #2F354D; border-radius: 16px; background: #1F2335; margin-bottom: 16px; overflow: hidden; transition: all 0.3s ease;">
-    <summary style="cursor: pointer; user-select: none; list-style: none; display: block; padding: 0; margin: 0;">
-      <img src="./assets/experience/banners/msft_banner.png" alt="Microsoft - Floor 1" style="width: 100%; height: auto; display: block; border-radius: 14px 14px 0 0; transition: transform 0.2s ease;">
+  <details open style="border: 2px solid #2F354D; border-radius: 16px; background: #1F2335; margin-bottom: 16px; overflow: hidden;">
+    <summary style="cursor: pointer; user-select: none; list-style: none; display: block; padding: 0; margin: 0; outline: none;">
+      <img src="./assets/experience/banners/msft_banner.png" alt="Microsoft - Floor 1" style="width: 100%; height: auto; display: block; border-radius: 14px 14px 0 0;">
     </summary>
-    <div style="padding: 20px 24px; border-left: 3px solid #0078D4; background: #1A1B26; border-radius: 0 0 14px 14px; animation: slideDown 0.3s ease-out;">
+    <div style="padding: 20px 24px; border-left: 3px solid #0078D4; background: #1A1B26; border-radius: 0 0 14px 14px;">
       <div style="text-align: center; padding: 16px; color: #565F89; font-family: 'PokemonGb-RAeo', monospace; font-size: 11px; border-top: 1px dashed #2F354D; margin-top: 8px;">
         Timeline events will appear here...
       </div>
     </div>
   </details>
 </div>
-
-<style>
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-details[open] summary img {
-  transform: scale(1.005);
-}
-details summary::-webkit-details-marker {
-  display: none;
-}
-details summary {
-  outline: none;
-}
-</style>
 <!-- BATTLE_TOWER_END -->
 
 
