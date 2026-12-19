@@ -65,9 +65,9 @@ def generate_battle_tower_html(entries):
         banner_path = f"./assets/experience/banners/{banner_file}"
 
         # Floor details with banner as clickable summary
-        html_parts.append(f'''  <details{open_attr} style="border: 2px solid #2F354D; border-radius: 16px; background: #1F2335; margin-bottom: 16px; overflow: hidden;">
-    <summary style="cursor: pointer; user-select: none; list-style: none; display: block; padding: 0; margin: 0; outline: none;">
-      <img src="{banner_path}" alt="{company} - Floor {floor}" style="width: 100%; height: auto; display: block; border-radius: 14px 14px 0 0;">
+        html_parts.append(f'''  <details{open_attr}>
+    <summary style="list-style: none; cursor: pointer;">
+      <img src="{banner_path}" alt="{company} - Floor {floor}" style="width: 100%; height: auto; display: block;">
     </summary>
     <div style="padding: 20px 24px; border-left: 3px solid #0078D4; background: #1A1B26; border-radius: 0 0 14px 14px;">''')
 

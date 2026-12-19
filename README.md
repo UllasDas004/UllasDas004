@@ -109,13 +109,15 @@
 
 ---
 
-### <img src="./assets/badges/headers/header_battle_tower.png" height="80" style="max-width: 100%; height: auto;" alt="BATTLE TOWER">
+<div align="center">
+  <img src="./assets/badges/headers/header_battle_tower.png" width="716" height="197" style="max-width: 100%; height: auto;" alt="BATTLE TOWER">
+</div>
 
 <!-- BATTLE_TOWER_START -->
 <div style="max-width: 900px; margin: 0 auto;">
-  <details open style="border: 2px solid #2F354D; border-radius: 16px; background: #1F2335; margin-bottom: 16px; overflow: hidden;">
-    <summary style="cursor: pointer; user-select: none; list-style: none; display: block; padding: 0; margin: 0; outline: none;">
-      <img src="./assets/experience/banners/msft_banner.png" alt="Microsoft - Floor 1" style="width: 100%; height: auto; display: block; border-radius: 14px 14px 0 0;">
+  <details open>
+    <summary style="list-style: none; cursor: pointer;">
+      <img src="./assets/experience/banners/msft_banner.png" alt="Microsoft - Floor 1" style="width: 100%; height: auto; display: block;">
     </summary>
     <div style="padding: 20px 24px; border-left: 3px solid #0078D4; background: #1A1B26; border-radius: 0 0 14px 14px;">
       <div style="text-align: center; padding: 16px; color: #565F89; font-family: 'PokemonGb-RAeo', monospace; font-size: 11px; border-top: 1px dashed #2F354D; margin-top: 8px;">
